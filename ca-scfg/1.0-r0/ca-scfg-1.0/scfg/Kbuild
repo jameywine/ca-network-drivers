@@ -1,0 +1,10 @@
+ccflags-y += -Werror -I$(M)/include
+
+
+ifeq ($(CONFIG_CA8277B_SERIES)_$(CONFIG_RTL8277C_SERIES),y_y)
+obj-m += libscfg-$(CA_TARGET).o
+libscfg-$(CA_TARGET)-objs :=  scfg.o scfg_parse.o scfg_show.o
+else
+obj-m += libscfg.o
+libscfg-objs :=  scfg.o scfg_parse.o scfg_show.o
+endif
